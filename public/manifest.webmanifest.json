@@ -1,0 +1,17 @@
+{
+  "name": "BHY PHONE+ - Smartphones & Informatique Djerba",
+  "short_name": "BHY PHONE+",
+  "description": "Samsung, Apple, Xiaomi, Infinix, HP, Dell, accessoires et packs Orange a Djerba Midoun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F4",
+  "theme_color": "#F26522",
+  "orientation": "any",
+  "lang": "fr",
+  "dir": "auto",
+  "categories": ["shopping", "electronics", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+  * { @apply border-border; }
+}
+
+.font-display { font-family: 'Marcellus', 'Trebuchet MS', 'Segoe UI', sans-serif; letter-spacing: 0.12em; }
+.price-ltr { direction: ltr; unicode-bidi: isolate; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary) / .5); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::selection { background: hsl(var(--primary) / .25); }
+
+/* ===== 👑 AQUARIUM ROYAL : halos lumineux animés derrière tout le site ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 40% at 12% 8%, hsl(var(--primary) / .18), transparent 60%),
+    radial-gradient(45% 35% at 88% 12%, hsl(var(--badge) / .16), transparent 60%),
+    radial-gradient(70% 55% at 50% 105%, hsl(var(--primary) / .12), transparent 65%),
+    radial-gradient(30% 25% at 70% 55%, hsl(var(--badge) / .08), transparent 70%);
+  animation: royalAquarium 16s ease-in-out infinite alternate;
+}
+@keyframes royalAquarium {
+  0%   { transform: translate3d(0, 0, 0) scale(1); filter: hue-rotate(0deg); }
+  100% { transform: translate3d(0, -25px, 0) scale(1.07); filter: hue-rotate(12deg); }
+}
+
+/* ===== 🌙 MODE SOMBRE ROYAL (bouton lune — maintenant fonctionnel) ===== */
+html.dark {
+  --background: 30 40% 4% !important;
+  --foreground: 39 45% 93% !important;
+  --card: 33 32% 8% !important;
+  --card-foreground: 39 45% 93% !important;
+  --accent: 35 37% 12% !important;
+  --accent-foreground: 42 68% 72% !important;
+  --muted: 33 38% 10% !important;
+  --muted-foreground: 37 26% 65% !important;
+  --border: 35 33% 17% !important;
+  --primary: 38 92% 50% !important;
+  --primary-foreground: 35 100% 5% !important;
+  --badge: 46 64% 52% !important;
+  --badge-foreground: 46 70% 8% !important;
+}
+
+/* ===== Interface stable — aucune inclinaison au survol ===== */
+.group:hover, .group:hover * { transform: none !important; rotate: none !important; }
+a:hover { transform: none !important; rotate: none !important; }
